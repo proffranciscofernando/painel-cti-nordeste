@@ -1,0 +1,211 @@
+uf,area,artigos,especializacao
+AL,Medicine,1039,0.831
+AL,Agricultural and Biological Sciences,789,1.171
+AL,Environmental Science,594,1.606
+AL,Social Sciences,429,1.13
+AL,Engineering,250,0.593
+AL,Materials Science,243,1.314
+AL,Physics and Astronomy,208,1.051
+AL,Mathematics,172,1.537
+AL,Computer Science,164,1.28
+AL,"Biochemistry, Genetics and Molecular Biology",160,0.758
+AL,Psychology,158,1.312
+AL,Earth and Planetary Sciences,132,1.095
+AL,Immunology and Microbiology,127,1.156
+AL,Energy,117,1.366
+AL,Dentistry,99,0.621
+AL,Chemistry,84,0.729
+AL,"Business, Management and Accounting",70,0.683
+AL,Neuroscience,62,0.963
+AL,Health Professions,59,0.841
+AL,Nursing,53,0.966
+BA,Medicine,4899,1.029
+BA,Agricultural and Biological Sciences,3556,1.386
+BA,Social Sciences,1636,1.132
+BA,Environmental Science,1578,1.12
+BA,Engineering,1031,0.642
+BA,"Biochemistry, Genetics and Molecular Biology",772,0.961
+BA,Physics and Astronomy,719,0.954
+BA,Psychology,498,1.085
+BA,Earth and Planetary Sciences,493,1.074
+BA,Computer Science,453,0.928
+BA,Chemistry,452,1.03
+BA,Immunology and Microbiology,420,1.003
+BA,Dentistry,420,0.691
+BA,Materials Science,407,0.578
+BA,Mathematics,389,0.912
+BA,Energy,302,0.926
+BA,Arts and Humanities,275,1.032
+BA,Health Professions,259,0.969
+BA,Nursing,238,1.139
+BA,"Pharmacology, Toxicology and Pharmaceutics",223,1.138
+BA,"Business, Management and Accounting",206,0.527
+BA,"Economics, Econometrics and Finance",168,0.709
+BA,Neuroscience,148,0.604
+BA,Decision Sciences,117,0.794
+BA,Chemical Engineering,103,0.94
+BA,Veterinary,93,0.811
+CE,Medicine,4204,1.012
+CE,Agricultural and Biological Sciences,2430,1.085
+CE,Social Sciences,1429,1.133
+CE,Environmental Science,1314,1.069
+CE,Engineering,1092,0.78
+CE,"Biochemistry, Genetics and Molecular Biology",711,1.014
+CE,Materials Science,630,1.025
+CE,Computer Science,561,1.317
+CE,Physics and Astronomy,533,0.81
+CE,Dentistry,487,0.918
+CE,Psychology,406,1.014
+CE,Mathematics,371,0.997
+CE,Nursing,358,1.963
+CE,Earth and Planetary Sciences,357,0.891
+CE,Immunology and Microbiology,333,0.912
+CE,"Business, Management and Accounting",320,0.939
+CE,Chemistry,312,0.815
+CE,"Pharmacology, Toxicology and Pharmaceutics",263,1.538
+CE,Energy,241,0.847
+CE,Health Professions,230,0.986
+CE,Arts and Humanities,183,0.787
+CE,"Economics, Econometrics and Finance",179,0.865
+CE,Neuroscience,127,0.594
+CE,Chemical Engineering,116,1.213
+CE,Decision Sciences,108,0.84
+MA,Medicine,1421,0.893
+MA,Agricultural and Biological Sciences,1334,1.555
+MA,Environmental Science,507,1.076
+MA,Social Sciences,399,0.826
+MA,Engineering,361,0.673
+MA,Materials Science,357,1.516
+MA,Dentistry,288,1.417
+MA,Physics and Astronomy,287,1.139
+MA,Immunology and Microbiology,228,1.629
+MA,Chemistry,161,1.098
+MA,"Biochemistry, Genetics and Molecular Biology",156,0.581
+MA,Energy,151,1.385
+MA,Computer Science,146,0.895
+MA,Mathematics,145,1.017
+MA,Earth and Planetary Sciences,100,0.652
+MA,Psychology,97,0.632
+MA,Health Professions,94,1.051
+MA,Arts and Humanities,88,0.987
+MA,Nursing,85,1.216
+MA,"Business, Management and Accounting",70,0.536
+PB,Agricultural and Biological Sciences,3103,1.625
+PB,Medicine,2217,0.626
+PB,Engineering,1219,1.02
+PB,Environmental Science,1152,1.099
+PB,Social Sciences,910,0.846
+PB,Physics and Astronomy,834,1.487
+PB,Materials Science,665,1.269
+PB,Mathematics,630,1.985
+PB,Dentistry,439,0.97
+PB,Psychology,402,1.177
+PB,Energy,370,1.524
+PB,"Biochemistry, Genetics and Molecular Biology",317,0.53
+PB,Earth and Planetary Sciences,290,0.849
+PB,Computer Science,273,0.751
+PB,"Business, Management and Accounting",264,0.908
+PB,Health Professions,252,1.266
+PB,Chemistry,247,0.756
+PB,Immunology and Microbiology,199,0.639
+PB,"Pharmacology, Toxicology and Pharmaceutics",176,1.207
+PB,Nursing,171,1.099
+PB,"Economics, Econometrics and Finance",164,0.929
+PB,Arts and Humanities,147,0.741
+PB,Neuroscience,137,0.751
+PB,Decision Sciences,91,0.83
+PB,Veterinary,74,0.867
+PE,Medicine,5109,0.936
+PE,Agricultural and Biological Sciences,4490,1.526
+PE,Environmental Science,1870,1.157
+PE,Social Sciences,1371,0.827
+PE,Engineering,1306,0.71
+PE,"Biochemistry, Genetics and Molecular Biology",810,0.879
+PE,Materials Science,778,0.963
+PE,Computer Science,771,1.377
+PE,Physics and Astronomy,655,0.758
+PE,Earth and Planetary Sciences,652,1.239
+PE,Mathematics,558,1.141
+PE,Immunology and Microbiology,516,1.075
+PE,Psychology,488,0.927
+PE,Dentistry,430,0.617
+PE,Chemistry,412,0.819
+PE,Energy,377,1.008
+PE,"Business, Management and Accounting",367,0.819
+PE,Health Professions,299,0.975
+PE,"Pharmacology, Toxicology and Pharmaceutics",277,1.233
+PE,Decision Sciences,250,1.48
+PE,Neuroscience,217,0.772
+PE,"Economics, Econometrics and Finance",209,0.769
+PE,Nursing,208,0.868
+PE,Arts and Humanities,180,0.589
+PE,Veterinary,103,0.784
+PE,Chemical Engineering,67,0.533
+PI,Agricultural and Biological Sciences,1224,1.675
+PI,Medicine,1008,0.743
+PI,Engineering,408,0.893
+PI,Materials Science,371,1.85
+PI,Social Sciences,359,0.872
+PI,Environmental Science,312,0.778
+PI,Computer Science,302,2.172
+PI,"Biochemistry, Genetics and Molecular Biology",223,0.974
+PI,Mathematics,154,1.268
+PI,Physics and Astronomy,138,0.643
+PI,Energy,137,1.475
+PI,Psychology,137,1.048
+PI,Dentistry,114,0.659
+PI,Earth and Planetary Sciences,92,0.704
+PI,Nursing,91,1.529
+PI,"Pharmacology, Toxicology and Pharmaceutics",91,1.63
+PI,Chemistry,89,0.712
+PI,"Business, Management and Accounting",88,0.791
+PI,Immunology and Microbiology,75,0.629
+PI,Health Professions,63,0.827
+PI,Arts and Humanities,55,0.724
+RN,Medicine,2339,0.775
+RN,Agricultural and Biological Sciences,1689,1.038
+RN,Environmental Science,1182,1.323
+RN,Engineering,939,0.923
+RN,Social Sciences,830,0.905
+RN,Physics and Astronomy,725,1.517
+RN,Materials Science,574,1.286
+RN,"Biochemistry, Genetics and Molecular Biology",456,0.895
+RN,Earth and Planetary Sciences,430,1.477
+RN,Energy,364,1.76
+RN,Computer Science,354,1.144
+RN,Psychology,327,1.124
+RN,Dentistry,303,0.786
+RN,Mathematics,273,1.01
+RN,Neuroscience,268,1.724
+RN,Chemistry,214,0.769
+RN,"Business, Management and Accounting",206,0.832
+RN,Health Professions,203,1.197
+RN,Nursing,201,1.517
+RN,Immunology and Microbiology,162,0.61
+RN,"Pharmacology, Toxicology and Pharmaceutics",124,0.998
+RN,Arts and Humanities,113,0.669
+RN,Decision Sciences,105,1.124
+RN,"Economics, Econometrics and Finance",87,0.579
+RN,Chemical Engineering,80,1.151
+SE,Medicine,1474,1.049
+SE,Agricultural and Biological Sciences,875,1.156
+SE,Environmental Science,413,0.993
+SE,Materials Science,383,1.843
+SE,Social Sciences,379,0.888
+SE,Engineering,254,0.536
+SE,Physics and Astronomy,236,1.061
+SE,"Biochemistry, Genetics and Molecular Biology",174,0.734
+SE,Mathematics,158,1.256
+SE,Psychology,154,1.137
+SE,Dentistry,143,0.797
+SE,Energy,131,1.361
+SE,Health Professions,131,1.66
+SE,Chemistry,126,0.973
+SE,"Business, Management and Accounting",123,1.067
+SE,Immunology and Microbiology,113,0.915
+SE,Computer Science,110,0.764
+SE,"Pharmacology, Toxicology and Pharmaceutics",98,1.695
+SE,Earth and Planetary Sciences,85,0.628
+SE,Arts and Humanities,74,0.941
+SE,Nursing,58,0.94
+SE,Neuroscience,51,0.705

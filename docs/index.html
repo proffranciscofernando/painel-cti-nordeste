@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de CT&amp;I do Nordeste</title>
+<meta name="description" content="Indicadores comparáveis de ciência, tecnologia e inovação dos nove estados do Nordeste.">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--surface:#fff;--ink:#191919;--ink2:#5c5c5c;--grid:#e4e4e0;--ctx:#b9b9b4;--accent:#257de0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111;--surface:#191919;--ink:#efefef;--ink2:#a6a6a6;--grid:#303030;--ctx:#5f5f5f;--accent:#338ced}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 16px 56px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}h2{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px}.sub{color:var(--ink2);max-width:70ch}.note{color:var(--ink2);font-size:14px;margin:0 0 8px}
+.filters{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0}
+label{min-width:0;font-size:14px;color:var(--ink2);display:grid;gap:4px}
+select{max-width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--ctx);border-radius:6px;padding:8px 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:16px;min-width:0}
+.tile b{display:block;font-size:28px;line-height:1.25;font-weight:600}.tile span{font-size:14px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink2);font-size:12px}svg .bar text{paint-order:stroke;stroke:var(--surface);stroke-width:4px}svg text.on{fill:var(--ink);font-weight:600}
+.hit{fill:transparent}.hit:focus{outline:2px solid var(--accent)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);padding:6px 9px;border-radius:6px;font-size:13px;opacity:0;white-space:pre-line;z-index:2}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
+tr.on td{font-weight:600}a{color:var(--accent)}details{margin-top:12px}summary{cursor:pointer}footer{margin-top:24px;font-size:14px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+<h1>Painel de CT&amp;I do Nordeste</h1>
+<p class="sub">Orçamento, produção científica e bolsas nos nove estados, calculados com o mesmo método a partir de fontes públicas, de 2020 a 2025.</p>
+<div class="filters">
+<label>Estado em destaque<select id="uf"></select></label>
+<label>Indicador<select id="ind"></select></label>
+<label>Ano<select id="ano"></select></label>
+</div>
+<div class="tiles" id="tiles"></div>
+<div class="grid">
+<section class="card"><h2 id="t1"></h2><p class="note" id="n1"></p><div id="linha"></div></section>
+<section class="card"><h2 id="t2"></h2><p class="note">Do maior para o menor valor.</p><div id="barra"></div></section>
+</div>
+<section class="card" style="margin-top:12px"><h2 id="t3"></h2><p class="note">Participação da área nos artigos do estado, dividida pela participação dela no Brasil. Acima de 1, o estado é mais especializado que o país. Artigos do núcleo, 2020 a 2025, áreas com 50 ou mais artigos.</p><div id="areas"></div></section>
+<details class="card"><summary>Ver a tabela do indicador escolhido</summary><div class="scroll" id="tabela"></div></details>
+<footer><p>Autor: Francisco Fernando Roberto Pereira. Projeto independente, sem vínculo com os órgãos citados. Coleta: <span id="coleta"></span>.</p>
+<p>Fontes: Siconfi (Tesouro Nacional), OpenAlex, CAPES Dados Abertos e IBGE. <a href="https://github.com/proffranciscofernando/painel-cti-nordeste">Código, dados e metodologia</a>.</p></footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const IND={
+ gasto_ct_pct_despesa:["Gasto estadual em C&T (% da despesa)",2,"Função 19, despesa empenhada, sobre a despesa total exceto intraorçamentária. Não equivale ao gasto em P&D do Manual de Frascati."],
+ gasto_ct_real_hab:["Gasto estadual em C&T por habitante (R$ de 2025)",2,"Função 19, despesa empenhada, corrigida pelo IPCA médio anual."],
+ gasto_ct_real_mi:["Gasto estadual em C&T (R$ milhões de 2025)",1,"Função 19, despesa empenhada, corrigida pelo IPCA médio anual."],
+ artigos_nucleo_100mil_hab:["Artigos por 100 mil habitantes, revistas do núcleo",1,"Revistas da lista núcleo do CWTS. Medida principal de produção."],
+ artigos_todos_100mil_hab:["Artigos por 100 mil habitantes, todas as fontes",1,"Inclui anais e revistas locais, que inflam a contagem. Compare com a versão do núcleo."],
+ colab_internacional_pct:["Artigos com coautoria internacional (%)",1,"Parcela dos artigos do núcleo com instituições de mais de um país."],
+ bolsas_capes_100mil_hab:["Bolsas CAPES por 100 mil habitantes",1,"Bolsas concedidas a instituições pela Diretoria de Programas e Bolsas no País."]
+};
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
+const fmt=(v,d)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const AREA={"Agricultural and Biological Sciences":"Ciências agrárias e biológicas","Arts and Humanities":"Artes e humanidades","Biochemistry, Genetics and Molecular Biology":"Bioquímica e genética","Business, Management and Accounting":"Negócios e gestão","Chemical Engineering":"Engenharia química","Chemistry":"Química","Computer Science":"Computação","Decision Sciences":"Ciências da decisão","Dentistry":"Odontologia","Earth and Planetary Sciences":"Ciências da Terra","Economics, Econometrics and Finance":"Economia e finanças","Energy":"Energia","Engineering":"Engenharia","Environmental Science":"Ciência ambiental","Health Professions":"Profissões da saúde","Immunology and Microbiology":"Imunologia e microbiologia","Materials Science":"Ciência dos materiais","Mathematics":"Matemática","Medicine":"Medicina","Neuroscience":"Neurociência","Nursing":"Enfermagem","Pharmacology, Toxicology and Pharmaceutics":"Farmacologia","Physics and Astronomy":"Física e astronomia","Psychology":"Psicologia","Social Sciences":"Ciências sociais","Veterinary":"Veterinária"};
+function el(n,a,p,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p&&p.append(e);return e}
+function tip(node,text){const t=$("tip"),show=(x,y)=>{t.textContent=text;t.style.opacity=1;const w=t.offsetWidth;t.style.left=Math.max(4,Math.min(x+12,innerWidth-w-8))+"px";t.style.top=Math.max(4,y-t.offsetHeight-10)+"px"};
+ node.setAttribute("tabindex",0);node.setAttribute("role","img");node.setAttribute("aria-label",text.replace(/\n/g,", "));
+ node.onpointermove=e=>show(e.clientX,e.clientY);node.onpointerleave=node.onblur=()=>t.style.opacity=0;node.onfocus=()=>{const r=node.getBoundingClientRect();show(r.left,r.top)}}
+function nice(m){const p=10**Math.floor(Math.log10(m));return [1,1.2,1.6,2,3,4,6,8,10].map(k=>k*p).find(k=>k>=m)}
+function bar(x,y,w,h){const r=Math.min(4,w);return `M${x},${y}h${w-r}q${r},0 ${r},${r}v${h-2*r}q0,${r} ${-r},${r}h${-(w-r)}z`}
+fetch("dados.json").then(r=>r.json()).then(D=>{
+ const V={};D.indicadores.forEach(r=>((V[r.indicador]??={})[r.uf]??={})[r.ano]=r.valor);
+ const U=Object.keys(D.estados),opt=(s,v,t)=>s.append(new Option(t,v));
+ U.forEach(u=>opt($("uf"),u,D.estados[u]));for(const k in IND)opt($("ind"),k,IND[k][0]);[...D.anos].reverse().forEach(a=>opt($("ano"),a,a));
+ $("uf").value="PB";$("coleta").textContent=D.coleta.split("-").reverse().join("/");
+ const rank=(k,a)=>[...U].sort((x,y)=>V[k][y][a]-V[k][x][a]);
+ function draw(){
+  const uf=$("uf").value,k=$("ind").value,a=+$("ano").value,[name,d,note]=IND[k],nm=D.estados[uf];
+  $("tiles").replaceChildren(...["gasto_ct_pct_despesa","artigos_nucleo_100mil_hab","colab_internacional_pct","bolsas_capes_100mil_hab"].map(i=>{
+   const c=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");c.className="card tile";
+   b.textContent=fmt(V[i][uf][a],IND[i][1])+(/pct/.test(i)?"%":"");s.textContent=`${IND[i][0].replace(/ \(%.*\)/,i.includes("gasto")?", % da despesa":"")}. ${rank(i,a).indexOf(uf)+1}º de 9 em ${a}.`;c.append(b,s);return c}));
+  $("t1").textContent=name;$("n1").textContent=`${note} ${nm} em azul, demais estados em cinza.`;
+  let W=480,H=280,L=44,R=40,T=12,B=26,max=nice(Math.max(...U.flatMap(u=>D.anos.map(y=>V[k][u][y]))));
+  const X=y=>L+(y-D.anos[0])/(D.anos.length-1)*(W-L-R),Y=v=>H-B-v/max*(H-T-B);
+  let s=el("svg",{viewBox:`0 0 ${W} ${H}`});
+  for(let i=0;i<=4;i++){const v=max*i/4;el("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"var(--grid)"},s);el("text",{x:L-6,y:Y(v)+4,"text-anchor":"end"},s,fmt(v,max<4?2:max<20?1:0))}
+  D.anos.forEach(y=>el("text",{x:X(y),y:H-6,"text-anchor":"middle"},s,y));
+  [...U.filter(u=>u!==uf),uf].forEach(u=>{const on=u===uf;el("path",{d:"M"+D.anos.map(y=>X(y)+","+Y(V[k][u][y])).join("L"),fill:"none",stroke:on?"var(--accent)":"var(--ctx)","stroke-width":on?2.5:1.5,"stroke-linejoin":"round"},s)});
+  D.anos.forEach(y=>el("circle",{cx:X(y),cy:Y(V[k][uf][y]),r:4,fill:"var(--accent)",stroke:"var(--surface)","stroke-width":2},s));
+  const last=D.anos.at(-1),top=rank(k,last)[0];el("text",{x:X(last)+8,y:Y(V[k][uf][last])+4,class:"on"},s,uf);
+  if(top!==uf&&Math.abs(Y(V[k][top][last])-Y(V[k][uf][last]))>14)el("text",{x:X(last)+8,y:Y(V[k][top][last])+4},s,top);
+  const step=X(D.anos[1])-X(D.anos[0]);
+  D.anos.forEach(y=>tip(el("rect",{x:X(y)-step/2,y:T,width:step,height:H-T-B,class:"hit"},s),y+"\n"+rank(k,y).map(u=>`${u}  ${fmt(V[k][u][y],d)}`).join("\n")));
+  $("linha").replaceChildren(s);
+  $("t2").textContent=`Comparação entre estados, ${a}`;
+  const rows=(list,on,val,lab,text,ref,LW)=>{const mx=Math.max(...list.map(val)),h=28,W=LW>140?Math.max(340,$("areas").clientWidth):480,g=el("svg",{class:"bar",viewBox:`0 0 ${W} ${list.length*h+(ref?18:0)}`}),x=v=>v/mx*(W-LW-56);
+   if(ref)el("line",{x1:LW+x(1),x2:LW+x(1),y1:16,y2:list.length*h+18,stroke:"var(--ink2)","stroke-dasharray":"3 3"},g);
+   list.forEach((r,i)=>{const y=i*h+4+(ref?18:0);el("text",{x:LW-8,y:y+14,"text-anchor":"end",class:on(r)?"on":""},g,lab(r));el("path",{d:bar(LW,y,Math.max(1,x(val(r))),20),fill:on(r)?"var(--accent)":"var(--ctx)"},g);el("text",{x:LW+x(val(r))+6,y:y+14,class:on(r)?"on":""},g,fmt(val(r),d2));tip(el("rect",{x:0,y:y-4,width:W,height:h,class:"hit"},g),text(r))});
+   if(ref)el("text",{x:LW+x(1),y:11,"text-anchor":"middle"},g,"Brasil = 1");return g};
+  let d2=d;$("barra").replaceChildren(rows(rank(k,a),u=>u===uf,u=>V[k][u][a],u=>D.estados[u].replace("Rio Grande do Norte","R. G. do Norte"),u=>`${D.estados[u]}, ${a}\n${fmt(V[k][u][a],d)}`,false,112));
+  $("t3").textContent=`Especialização por área: ${nm}`;d2=2;
+  const ar=D.areas.filter(r=>r.uf===uf).sort((x,y)=>y.especializacao-x.especializacao);
+  $("areas").replaceChildren(rows(ar,r=>r.especializacao>1,r=>r.especializacao,r=>AREA[r.area]||r.area,r=>`${AREA[r.area]||r.area}\n${fmt(r.especializacao,2)} vezes o Brasil\n${fmt(r.artigos,0)} artigos`,true,190));
+  const t=document.createElement("table"),hd=t.createTHead().insertRow();["Estado",...D.anos].forEach(c=>{const h=document.createElement("th");h.textContent=c;hd.append(h)});
+  const tb=t.createTBody();rank(k,a).forEach(u=>{const r=tb.insertRow();r.className=u===uf?"on":"";[D.estados[u],...D.anos.map(y=>fmt(V[k][u][y],d))].forEach(c=>r.insertCell().textContent=c)});$("tabela").replaceChildren(t);
+ }
+ ["uf","ind","ano"].forEach(i=>$(i).onchange=draw);draw();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
+}).catch(()=>$("tiles").textContent="Não foi possível carregar os dados.");
+</script>
+</body>
+</html>
