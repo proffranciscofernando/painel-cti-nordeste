@@ -22,18 +22,36 @@ select{max-width:100%;font:inherit;color:var(--ink);background:var(--surface);bo
 .tile b{display:block;font-size:28px;line-height:1.25;font-weight:600}.tile span{font-size:14px;color:var(--ink2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
 svg{display:block;width:100%;height:auto;overflow:visible}
-svg text{fill:var(--ink2);font-size:12px}svg .bar text{paint-order:stroke;stroke:var(--surface);stroke-width:4px}svg text.on{fill:var(--ink);font-weight:600}
+svg text{fill:var(--ink2);font-size:12px}svg.bar text,svg.map text{paint-order:stroke;stroke:var(--surface);stroke-width:4px}svg text.on{fill:var(--ink);font-weight:600}
 .hit{fill:transparent}.hit:focus{outline:2px solid var(--accent)}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);padding:6px 9px;border-radius:6px;font-size:13px;opacity:0;white-space:pre-line;z-index:2}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
 tr.on td{font-weight:600}a{color:var(--accent)}details{margin-top:12px}summary{cursor:pointer}footer{margin-top:24px;font-size:14px;color:var(--ink2)}
+:root{--mid:#8a8a85;--warm:#c2571a}@media (prefers-color-scheme:dark){:root{--mid:#858585;--warm:#e07a3c}}
+.grid+.grid,.grid+section.card,section.card+section.card{margin-top:12px}h3{font-size:15px;line-height:1.3;margin:0 0 2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--grid);margin:20px 0 0}.tabs button{font:inherit;white-space:nowrap;color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer}.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--accent)}
+.filters{align-items:end}.btn{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--ctx);border-radius:6px;padding:9px 12px;cursor:pointer}.btn:hover{border-color:var(--accent)}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:14px;color:var(--ink2);margin:0 0 8px}.leg i{display:inline-block;width:14px;height:0;border-top:3px solid;margin-right:6px;vertical-align:4px}.leg i.dot{width:11px;height:11px;border:2px solid var(--mid);border-radius:50%;vertical-align:-1px}.leg i.ramp{width:120px;height:10px;border:1px solid var(--grid);border-radius:3px;margin:0}.leg i.box{width:12px;height:12px;border:0;border-radius:3px;vertical-align:-1px}
+#lmapa{gap:8px}svg.map text{pointer-events:none}#mapa svg{max-width:440px;margin:0 auto}.uf{cursor:pointer}.uf:focus{outline:none;stroke:var(--accent);stroke-width:4}
+#multiplos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:12px}#multiplos .card{margin:0}
+.heat th{vertical-align:bottom;font-weight:600}.heat th,.heat td{padding:6px 8px;border:2px solid var(--surface)}.heat th:first-child,.heat td:first-child{position:sticky;left:0;background:var(--surface);min-width:120px}
+#lista{max-height:520px;overflow:auto}#lista th{position:sticky;top:0;background:var(--surface)}#lista th:nth-child(2),#lista td:nth-child(2){text-align:left}
+.grid>section.card+section.card{margin-top:0}.filters label,.leg label{max-width:100%;grid-template-columns:minmax(0,1fr)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <h1>Painel de CT&amp;I do Nordeste</h1>
 <p class="sub">Orçamento, produção científica e bolsas nos nove estados, calculados com o mesmo método a partir de fontes públicas, de 2020 a 2025.</p>
+<div class="tabs" role="tablist" aria-label="Seções do painel">
+<button role="tab" id="aba-geral" aria-controls="geral" aria-selected="true">Visão geral</button>
+<button role="tab" id="aba-comparar" aria-controls="comparar" aria-selected="false">Comparar estados</button>
+<button role="tab" id="aba-relacoes" aria-controls="relacoes" aria-selected="false">Relações e áreas</button>
+<button role="tab" id="aba-dados" aria-controls="dados" aria-selected="false">Dados</button>
+</div>
+<div id="geral" role="tabpanel" aria-labelledby="aba-geral">
 <div class="filters">
 <label>Estado em destaque<select id="uf"></select></label>
 <label>Indicador<select id="ind"></select></label>
@@ -44,12 +62,36 @@ tr.on td{font-weight:600}a{color:var(--accent)}details{margin-top:12px}summary{c
 <section class="card"><h2 id="t1"></h2><p class="note" id="n1"></p><div id="linha"></div></section>
 <section class="card"><h2 id="t2"></h2><p class="note">Do maior para o menor valor.</p><div id="barra"></div></section>
 </div>
-<section class="card" style="margin-top:12px"><h2 id="t3"></h2><p class="note">Participação da área nos artigos do estado, dividida pela participação dela no Brasil. Acima de 1, o estado é mais especializado que o país. Artigos do núcleo, 2020 a 2025, áreas com 50 ou mais artigos.</p><div id="areas"></div></section>
+<div class="grid">
+<section class="card"><h2 id="tmapa">Mapa</h2><p class="note">Quanto mais forte o azul, maior o valor. Toque em um estado para destacá-lo.</p><div class="leg" id="lmapa"></div><div id="mapa"></div></section>
+<section class="card"><h2 id="tmud">Mudança entre dois anos</h2><p class="note">Estados em ordem da mudança. Em indicadores percentuais, ela aparece em pontos percentuais (p.p.).</p>
+<div class="leg"><label>Comparar com<select id="de"></select></label></div><div class="leg" id="lmud"><span><i class="dot"></i><span id="ldea"></span></span><span><i class="dot" style="background:var(--mid)"></i><span id="lateb"></span></span></div><div id="mudanca"></div></section>
+</div>
+<section class="card"><h2 id="t3"></h2><p class="note">Participação da área nos artigos do estado, dividida pela participação dela no Brasil. Acima de 1, o estado é mais especializado que o país. Artigos do núcleo, 2020 a 2025, áreas com 50 ou mais artigos.</p><div id="areas"></div></section>
 <details class="card"><summary>Ver a tabela do indicador escolhido</summary><div class="scroll" id="tabela"></div></details>
+</div>
+<div id="comparar" role="tabpanel" aria-labelledby="aba-comparar" hidden>
+<div class="filters"><label>Primeiro estado<select id="ca"></select></label><label>Segundo estado<select id="cb"></select></label></div>
+<div class="leg"><span><i style="color:var(--accent)"></i><span id="lca"></span></span><span><i style="color:var(--warm)"></i><span id="lcb"></span></span><span><i style="color:var(--mid);border-top-style:dashed;border-top-width:2px"></i>Mediana dos nove estados</span></div>
+<div id="multiplos"></div>
+<section class="card"><h2 id="tpos"></h2><p class="note">1º é o maior valor, o que não quer dizer melhor. Gasto em R$ milhões favorece estados grandes. Os dois estados escolhidos estão em negrito.</p>
+<div class="leg"><label>Ano<select id="cano"></select></label></div><div class="scroll" id="posicoes"></div></section>
+</div>
+<div id="relacoes" role="tabpanel" aria-labelledby="aba-relacoes" hidden>
+<div class="filters"><label>Eixo horizontal<select id="rx"></select></label><label>Eixo vertical<select id="ry"></select></label><label>Ano<select id="rano"></select></label></div>
+<section class="card"><h2>Relação entre dois indicadores</h2><p class="note">Cada ponto é um estado. As linhas tracejadas marcam as medianas. São só nove pontos: o gráfico mostra onde cada estado está, mas não prova que um indicador causa o outro. Dois indicadores por habitante também podem se parecer só por usarem o mesmo divisor.</p><div id="dispersao"></div></section>
+<section class="card"><h2>Especialização por área nos nove estados</h2><p class="note">Participação da área nos artigos do estado, dividida pela participação dela no Brasil. Artigos do núcleo, 2020 a 2025. Célula vazia: menos de 50 artigos.</p>
+<div class="leg"><label>Ordenar por<select id="mo"></select></label></div><div class="leg"><span><i class="box" style="background:var(--warm)"></i>Abaixo do Brasil</span><span>1 = igual ao Brasil</span><span><i class="box" style="background:var(--accent)"></i>Acima do Brasil</span></div><div class="scroll" id="matriz"></div></section>
+</div>
+<div id="dados" role="tabpanel" aria-labelledby="aba-dados" hidden>
+<div class="filters"><label>Indicador<select id="di"></select></label><label>Estado<select id="du"></select></label><label>Ano<select id="da"></select></label><button class="btn" id="csv">Baixar esta tabela (CSV)</button><button class="btn" id="csvareas">Baixar especialização por área (CSV)</button></div>
+<section class="card"><p class="note"><span id="ndados"></span> Os arquivos usam ponto e vírgula e vírgula decimal, prontos para abrir em planilha em português.</p><div id="lista" tabindex="0" role="region" aria-label="Tabela de dados"></div></section>
+</div>
 <footer><p>Autor: Francisco Fernando Roberto Pereira. Projeto independente, sem vínculo com os órgãos citados. Coleta: <span id="coleta"></span>.</p>
-<p>Fontes: Siconfi (Tesouro Nacional), OpenAlex, CAPES Dados Abertos e IBGE. <a href="https://github.com/proffranciscofernando/painel-cti-nordeste">Código, dados e metodologia</a>.</p></footer>
+<p>Fontes: Siconfi (Tesouro Nacional), OpenAlex, CAPES Dados Abertos e IBGE (população, inflação e mapa). <a href="https://github.com/proffranciscofernando/painel-cti-nordeste">Código, dados e metodologia</a>.</p></footer>
 </main>
 <div id="tip" role="status"></div>
+<script src="explorar.js"></script>
 <script>
 const IND={
  gasto_ct_pct_despesa:["Gasto estadual em C&T (% da despesa)",2,"Função 19, despesa empenhada, sobre a despesa total exceto intraorçamentária. Não equivale ao gasto em P&D do Manual de Frascati."],
@@ -105,7 +147,7 @@ fetch("dados.json").then(r=>r.json()).then(D=>{
   const t=document.createElement("table"),hd=t.createTHead().insertRow();["Estado",...D.anos].forEach(c=>{const h=document.createElement("th");h.textContent=c;hd.append(h)});
   const tb=t.createTBody();rank(k,a).forEach(u=>{const r=tb.insertRow();r.className=u===uf?"on":"";[D.estados[u],...D.anos.map(y=>fmt(V[k][u][y],d))].forEach(c=>r.insertCell().textContent=c)});$("tabela").replaceChildren(t);
  }
- ["uf","ind","ano"].forEach(i=>$(i).onchange=draw);draw();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
+ explorer(D,V,U,rank,draw);
 }).catch(()=>$("tiles").textContent="Não foi possível carregar os dados.");
 </script>
 </body>

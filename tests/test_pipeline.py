@@ -1,10 +1,13 @@
 import csv
+import json
+import re
 import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
+import mapa  # noqa: E402
 import pipeline as p  # noqa: E402
 
 
@@ -46,6 +49,29 @@ class PublishedData(unittest.TestCase):
         self.assertEqual(len(keys), len(rows))
         self.assertEqual(len(rows), 9 * 6 * n)
         self.assertTrue(all(float(r["valor"]) > 0 for r in rows))
+
+    def test_page_data_matches_csv(self):
+        page = json.loads((ROOT / "docs" / "dados.json").read_text(encoding="utf-8"))
+        for name in ("indicadores", "areas"):
+            with open(ROOT / "dados" / f"{name}.csv", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(rows, [{k: str(v) for k, v in r.items()} for r in page[name]])
+
+
+class Map(unittest.TestCase):
+    def test_centroid(self):
+        area, x, y = mapa.centroid([(0, 0), (2, 0), (2, 2), (0, 2), (0, 0)])
+        self.assertEqual((abs(area), x, y), (4, 1, 1))
+
+    def test_published_map(self):
+        m = json.loads((ROOT / "docs" / "mapa.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(m["estados"]), set(p.STATES))
+        for s in m["estados"].values():
+            self.assertTrue(0 < s["x"] < m["largura"] and 0 < s["y"] < m["altura"])
+            self.assertTrue(re.fullmatch(r"[MLZ0-9.,]+", s["d"]))
+        # Paraíba is north of Pernambuco's centre and east of Piauí.
+        e = m["estados"]
+        self.assertTrue(e["PB"]["y"] < e["PE"]["y"] and e["PB"]["x"] > e["PI"]["x"])
 
 
 if __name__ == "__main__":
